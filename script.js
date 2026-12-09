@@ -12,7 +12,7 @@
     root.setAttribute('data-lang', l); root.setAttribute('lang', l);
     document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-l') === l ? 'true' : 'false'); });
     document.querySelectorAll('a[data-wa]').forEach(function(a){ a.href = WA[l]; });
-    document.title = l === 'en' ? 'Klin N Fix | Home Cleaning, Repair and Renovation in Greater Jakarta' : 'Klin N Fix | Pembersihan, Perbaikan dan Renovasi Rumah Jabodetabek';
+    document.title = pageEl.getAttribute('data-title-' + l) || document.title;
     store('klinnfix-lang', l);
   }
   var saved = store('klinnfix-lang');
@@ -63,4 +63,51 @@
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
     });
   });
+
+  /* enquiry form: validate, then send. Shows success only after the server says OK, or hands the message to WhatsApp. */
+  var FORM_ENDPOINT = '';   /* shortcut: empty = open WhatsApp with the filled message; paste a form-service URL (e.g. Formspree) to send to a server instead */
+  var form = document.querySelector('form[data-enquiry]');
+  if(form){
+    var status = document.getElementById('form-status'), btn = form.querySelector('button[type=submit]'), busy = false;
+    var L = function(i, e){ return root.getAttribute('data-lang') === 'en' ? e : i; };
+    var F = function(n){ return form.elements[n]; };
+    function setErr(n, m){ var f = F(n), box = document.getElementById('err-' + n); box.textContent = m || ''; if(m){ f.setAttribute('aria-invalid', 'true'); } else { f.removeAttribute('aria-invalid'); } return !m; }
+    function check(){
+      var ok = [
+        setErr('name', F('name').value.trim().length < 2 ? L('Isi nama Anda.', 'Enter your name.') : ''),
+        setErr('phone', /^\+?[0-9\s()-]{8,20}$/.test(F('phone').value.trim()) && F('phone').value.replace(/\D/g, '').length >= 8 ? '' : L('Isi nomor telepon yang benar.', 'Enter a valid phone number.')),
+        setErr('email', F('email').value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(F('email').value.trim()) ? L('Email tidak valid. Kosongkan jika tidak ada.', 'Email is not valid. Leave it empty if you have none.') : ''),
+        setErr('message', F('message').value.trim().length < 10 ? L('Ceritakan kebutuhan Anda (minimal 10 huruf).', 'Describe what you need (at least 10 characters).') : ''),
+        setErr('consent', F('consent').checked ? '' : L('Centang persetujuan untuk melanjutkan.', 'Tick the consent box to continue.'))
+      ];
+      var bad = ['name', 'phone', 'email', 'message', 'consent'].filter(function(n, i){ return !ok[i]; });
+      if(bad.length) F(bad[0]).focus();
+      return !bad.length;
+    }
+    function say(m, good){ status.textContent = m; status.className = good ? 'status-ok' : 'status-bad'; }
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      if(busy) return;
+      status.textContent = '';
+      if(!check()) return;
+      var l = root.getAttribute('data-lang'), svc = form.getAttribute('data-service-' + l);
+      var d = { service: svc, name: F('name').value.trim(), phone: F('phone').value.trim(), email: F('email').value.trim(), message: F('message').value.trim(), page: location.href };
+      busy = true; btn.disabled = true;
+      function done(){ busy = false; btn.disabled = false; }
+      if(FORM_ENDPOINT){
+        say(L('Mengirim...', 'Sending...'), true);
+        fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) })
+          .then(function(r){ if(!r.ok) throw new Error('bad status'); form.reset(); say(L('Terkirim. Kami akan menghubungi Anda lewat nomor yang diberikan.', 'Sent. We will contact you on the number you gave.'), true); })
+          .catch(function(){ say(L('Gagal mengirim. Coba lagi atau hubungi kami lewat WhatsApp.', 'Sending failed. Try again or contact us on WhatsApp.'), false); })
+          .then(done);
+        return;
+      }
+      var text = L('Halo Klin N Fix, saya ingin penawaran untuk ', 'Hello Klin N Fix, I would like a quotation for ') + svc + '.\n' + L('Nama: ', 'Name: ') + d.name + '\n' + L('Telepon: ', 'Phone: ') + d.phone + (d.email ? '\nEmail: ' + d.email : '') + '\n' + L('Kebutuhan: ', 'Details: ') + d.message;
+      var w = window.open(WA[l].split('?')[0] + '?text=' + encodeURIComponent(text), '_blank');   /* not 'noopener' in the features: that makes open() return null */
+      if(w) w.opener = null;
+      if(w){ say(L('WhatsApp dibuka dengan pesan Anda. Tekan kirim di WhatsApp untuk menyelesaikan.', 'WhatsApp opened with your message. Press send in WhatsApp to finish.'), true); }
+      else { say(L('Browser memblokir jendela WhatsApp. Gunakan tombol WhatsApp di samping.', 'Your browser blocked the WhatsApp window. Use the WhatsApp button beside the form.'), false); }
+      done();
+    });
+  }
 })();

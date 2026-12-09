@@ -196,3 +196,35 @@ section{ padding-block:var(--section); }
 .js .rv{ opacity:0; transform:translateY(40px); transition:opacity 1.3s ease, transform 1.5s cubic-bezier(.16,.8,.2,1); transition-delay:var(--d,0s); }
 .js .rv.in{ opacity:1; transform:none; }
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .js .rv{ opacity:1; transform:none; transition:none; } }
+
+/* ---------- service pages ---------- */
+.card li a{ color:inherit; text-decoration:underline; text-decoration-color:var(--gold-deep); text-underline-offset:3px; }
+.crumbs{ padding-top:24px; font-size:14px; line-height:20px; }
+.crumbs ol{ display:flex; flex-wrap:wrap; gap:4px 8px; }
+.crumbs li+li::before{ content:"/"; margin-right:8px; color:var(--muted); }
+.crumbs a{ color:var(--gold-deep); padding:6px 0; display:inline-block; }
+.hero-grid.solo{ grid-template-columns:minmax(0,1fr); }
+.svc-hero{ padding-top:24px; }
+.lists{ display:grid; gap:24px; }
+@media (min-width:900px){ .lists{ grid-template-columns:1fr 1fr; gap:32px; } }
+.enq-grid{ display:grid; gap:48px; }
+@media (min-width:900px){ .enq-grid{ grid-template-columns:1.2fr .8fr; gap:72px; align-items:start; } }
+.field{ display:grid; gap:6px; margin-bottom:20px; }
+.field label,.consent label{ font-weight:600; }
+.field input,.field textarea{ font:inherit; width:100%; min-height:48px; padding:12px 14px; background:#fff; color:var(--ink); border:1.5px solid var(--ink); border-radius:var(--radius); }
+.field textarea{ min-height:128px; resize:vertical; }
+.field [aria-invalid="true"]{ border-color:#a4161a; }
+.err{ color:#a4161a; font-size:14px; line-height:20px; }
+.consent{ display:flex; gap:12px; align-items:flex-start; margin-bottom:8px; }
+.consent input{ width:24px; height:24px; flex:none; margin-top:1px; accent-color:var(--ink); }
+.consent label{ font-weight:400; }
+.consent a{ color:var(--gold-deep); }
+#form-status{ margin-top:16px; font-weight:600; }
+.status-ok{ color:#1d6b34; } .status-bad{ color:#a4161a; }
+.btn[disabled]{ opacity:.6; cursor:wait; }
+.direct{ display:grid; gap:12px; justify-items:start; }
+.rel .chips li{ padding:0; background:var(--paper); border-color:var(--line); color:var(--ink); }
+.rel .chips a{ display:block; padding:11px 14px; color:inherit; text-decoration:none; }
+.rel .chips a:hover{ text-decoration:underline; text-decoration-color:var(--gold-deep); text-underline-offset:3px; }
+.back{ margin-top:24px; }
+.back a{ color:var(--gold-deep); font-weight:600; }

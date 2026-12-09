@@ -4,14 +4,12 @@ All files sit at the top level. No folders.
 
 | File | What to change |
 |---|---|
-| `index.html` | Text. Each text has two parts: `lang="id"` (Indonesian) and `lang="en"` (English). Edit both. |
+| `index.html` | Home page text. Each text has `lang="id"` (Indonesian) and `lang="en"` (English). Edit both. |
+| `<service>.html` (19 files, e.g. `cat-coating.html`) | One page per service. Same two-language text. |
 | `style.css` | Colours and sizes. Colours are at the top, under `:root`. |
-| `script.js` | Language switch, menu, copy buttons. Rarely needs changes. |
-| `hero.jpg` | Big photo at the top of the page. |
-| `gallery-1.jpg` | Portfolio: big photo (scaffolding). |
-| `gallery-2.jpg` to `gallery-5.jpg` | Portfolio: painting, welding, floor polishing, wall tiling. |
-| `logo.png`, `favicon.png` | Logo and browser tab icon. |
-| `icon-instagram.png`, `icon-facebook.png`, `icon-tiktok.png` | Social icons. |
+| `script.js` | Language switch, menu, quotation form. Line `var FORM_ENDPOINT = ''` sets where the form goes (empty = WhatsApp). |
+| `hero.jpg`, `gallery-1.jpg` to `gallery-5.jpg` | Photos. Upload a new file with the **same name** to replace one. |
+| `logo.png`, `favicon.png`, `icon-*.png` | Logo and icons. |
+| `vercel.json` | Makes `/cat-coating` work without `.html`. Do not delete. |
 
-To change a picture: upload a new file with the **same file name**. Use JPG, about 1200 px wide, under 300 KB.
-If you change what a photo shows, also edit its caption in `index.html`.
+Photos: JPG, about 1200 px wide, under 300 KB.
