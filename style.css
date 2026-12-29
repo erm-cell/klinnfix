@@ -181,6 +181,7 @@ section{ padding-block:var(--section); }
 .foot-brand img{ height:48px; width:auto; margin-bottom:12px; }
 .foot-brand p{ max-width:36ch; font-size:15px; line-height:24px; }
 .foot-area{ font-size:15px; line-height:24px; }
+.foot-soc{ margin-top:32px; }
 .foot-links{ margin-top:32px; font-size:15px; line-height:24px; }
 .foot-links a{ color:var(--paper); text-underline-offset:3px; }
 .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
